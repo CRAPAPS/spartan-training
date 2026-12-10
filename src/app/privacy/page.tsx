@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PublicNav } from '@/components/layout/PublicNav';
 import { MonoLabel } from '@/components/primitives/MonoLabel';
+import { LicenseLine } from '@/components/primitives/LicenseLine';
 import { Rule } from '@/components/primitives/Rule';
 
 const EFFECTIVE_DATE = 'May 18, 2026';
@@ -386,6 +387,7 @@ export default function PrivacyPage() {
         {/* Legal strip */}
         <div style={{ marginTop: '64px', paddingTop: '24px', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
           <MonoLabel size="xs">© 2026 Spartan Training LLC. All rights reserved.</MonoLabel>
+          <LicenseLine />
           <div style={{ display: 'flex', gap: '24px' }}>
             {[['/', 'Home'], ['/curriculum', 'Curriculum'], ['/contact', 'Contact']].map(([href, label]) => (
               <Link key={href} href={href} style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.14em', color: 'var(--ink-mute)', textDecoration: 'none', textTransform: 'uppercase' }}>

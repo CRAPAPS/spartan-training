@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { LicenseLine } from '@/components/primitives/LicenseLine';
 
 export function VerifyClient() {
   const searchParams = useSearchParams();
@@ -43,6 +44,7 @@ export function VerifyClient() {
           style={{ color: '#C5A059', fontFamily: "'Courier New',monospace", fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
           Request a new link →
         </Link>
+        <LicenseLine />
       </div>
     );
   }
@@ -69,6 +71,7 @@ export function VerifyClient() {
       <p style={{ color: '#4A4440', fontFamily: 'Inter,sans-serif', fontSize: '11px', margin: 0, textAlign: 'center', maxWidth: '340px' }}>
         Single-use link · expires in 1 hour
       </p>
+      <LicenseLine />
     </div>
   );
 }

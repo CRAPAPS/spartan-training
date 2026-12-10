@@ -2,6 +2,7 @@ import Script from 'next/script';
 import { Lockup } from '@/components/primitives/Lockup';
 import { BrassButton } from '@/components/primitives/BrassButton';
 import { MonoLabel } from '@/components/primitives/MonoLabel';
+import { LicenseLine } from '@/components/primitives/LicenseLine';
 import { Rule } from '@/components/primitives/Rule';
 
 const TRACKS = [
@@ -133,6 +134,12 @@ export default async function ApplyPage({ searchParams }: ApplyPageProps) {
           </div>
 
         </form>
+
+        <Rule style={{ margin: '32px 0 16px' }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+          <MonoLabel size="xs">SPARTAN TRAINING LLC · MJM 2026</MonoLabel>
+          <LicenseLine />
+        </div>
 
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
       </div>

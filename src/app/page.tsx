@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PublicNav } from '@/components/layout/PublicNav';
 import { BrassButton } from '@/components/primitives/BrassButton';
 import { MonoLabel } from '@/components/primitives/MonoLabel';
+import { LicenseLine } from '@/components/primitives/LicenseLine';
 import { Rule } from '@/components/primitives/Rule';
 import { PhotoPlaceholder } from '@/components/primitives/PhotoPlaceholder';
 import { Lockup } from '@/components/primitives/Lockup';
@@ -165,6 +166,7 @@ export default function LandingPage() {
           gap: '12px',
         }}>
           <MonoLabel size="xs">© {new Date().getFullYear()} Spartan Training LLC · All rights reserved · Georgia, USA</MonoLabel>
+          <LicenseLine />
           <div style={{ display: 'flex', gap: '24px' }}>
             <Link href="/privacy" style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--ink-dim)', textDecoration: 'none', letterSpacing: '0.06em' }}>
               Privacy Policy

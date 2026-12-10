@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/utils/supabase/client';
+import { LicenseLine } from '@/components/primitives/LicenseLine';
 
 // Handles all magic-link redirects.
 //
@@ -71,6 +72,8 @@ export default function AuthConfirmPage() {
     <div
       style={{
         display: 'flex',
+        flexDirection: 'column',
+        gap: '20px',
         height: '100vh',
         alignItems: 'center',
         justifyContent: 'center',
@@ -81,7 +84,8 @@ export default function AuthConfirmPage() {
         fontSize: '0.85rem',
       }}
     >
-      AUTHENTICATING&hellip;
+      <span>AUTHENTICATING&hellip;</span>
+      <LicenseLine />
     </div>
   );
 }

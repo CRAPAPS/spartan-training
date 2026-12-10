@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Lockup } from '@/components/primitives/Lockup';
 import { BrassButton } from '@/components/primitives/BrassButton';
 import { MonoLabel } from '@/components/primitives/MonoLabel';
+import { LicenseLine } from '@/components/primitives/LicenseLine';
 import { Rule } from '@/components/primitives/Rule';
 
 export default function EnrollmentSuccessPage() {
@@ -103,6 +104,12 @@ export default function EnrollmentSuccessPage() {
             </BrassButton>
           </Link>
           <MonoLabel size="xs">MJM 2026 · GBPDSA</MonoLabel>
+        </div>
+
+        <Rule style={{ margin: '32px 0 16px' }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+          <MonoLabel size="xs">SPARTAN TRAINING LLC · MJM 2026</MonoLabel>
+          <LicenseLine />
         </div>
       </div>
     </div>
