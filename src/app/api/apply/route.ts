@@ -5,10 +5,12 @@ import { verifyTurnstile } from '@/lib/turnstile';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: '2024-06-20' });
 
-const TRACK_PRICES: Record<string, string> = {
-  'armed-security':       process.env.STRIPE_PRICE_ARMED_SECURITY!,
-  'private-detective':    process.env.STRIPE_PRICE_PI!,
-  'executive-protection': process.env.STRIPE_PRICE_EP!,
+// Tracks open for enrolment. Executive Protection is "Coming Soon" and deliberately absent,
+// so it cannot be bought even if the form is tampered with.
+const TRACK_PRICES: Record<string, string | undefined> = {
+  'armed-security':    process.env.STRIPE_PRICE_ARMED_SECURITY,
+  'unarmed-security':  process.env.STRIPE_PRICE_UNARMED,
+  'private-detective': process.env.STRIPE_PRICE_PI,
 };
 
 export async function POST(req: NextRequest) {
@@ -27,10 +29,16 @@ export async function POST(req: NextRequest) {
   const state      = formData.get('state') as string ?? '';
   const licenseNum = formData.get('license_number') as string ?? '';
 
-  const priceId = TRACK_PRICES[track];
-  if (!priceId) {
+  if (!(track in TRACK_PRICES)) {
     return NextResponse.redirect(
       new URL(`/apply?error=${encodeURIComponent('Invalid track selected')}`, req.url)
+    );
+  }
+  const priceId = TRACK_PRICES[track];
+  if (!priceId) {
+    console.error(`[apply] No Stripe price configured for track "${track}"`);
+    return NextResponse.redirect(
+      new URL(`/apply?track=${track}&error=${encodeURIComponent('Online payment for this track is not open yet. Please contact us to enrol.')}`, req.url)
     );
   }
 

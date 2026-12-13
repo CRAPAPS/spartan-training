@@ -5,10 +5,12 @@ import { MonoLabel } from '@/components/primitives/MonoLabel';
 import { LicenseLine } from '@/components/primitives/LicenseLine';
 import { Rule } from '@/components/primitives/Rule';
 
+// Keep designators, hours and prices in step with the TRACKS list in src/app/curriculum/page.tsx.
 const TRACKS = [
-  { id: 'armed-security',       label: 'ALPHA',   name: 'Armed Security',       hours: '16 hrs', price: '$199' },
-  { id: 'private-detective',    label: 'BRAVO',   name: 'Private Detective',    hours: '70 hrs', price: '$349' },
-  { id: 'executive-protection', label: 'CHARLIE', name: 'Executive Protection', hours: '24 hrs', price: '$249' },
+  { id: 'armed-security',       label: 'ALPHA',   name: 'Armed Security',       hours: '16 hrs', price: '$249', available: true  },
+  { id: 'unarmed-security',     label: 'BRAVO',   name: 'Unarmed Security',     hours: '24 hrs', price: '$199', available: true  },
+  { id: 'private-detective',    label: 'CHARLIE', name: 'Private Detective',    hours: '70 hrs', price: '$849', available: true  },
+  { id: 'executive-protection', label: 'FOXTROT', name: 'Executive Protection', hours: 'Advanced', price: 'Coming Soon', available: false },
 ] as const;
 
 interface ApplyPageProps {
@@ -90,11 +92,14 @@ export default async function ApplyPage({ searchParams }: ApplyPageProps) {
           {/* Track selection */}
           <div>
             <MonoLabel style={{ marginBottom: '16px' }}>Select Accreditation Track</MonoLabel>
-            <div className="grid-3">
+            <div className="track-grid">
               {TRACKS.map(t => (
-                <label key={t.id} style={{ cursor: 'pointer', display: 'block' }}>
-                  <input type="radio" name="track" value={t.id} defaultChecked={selectedTrack === t.id || t.id === 'armed-security'} style={{ display: 'none' }} />
-                  <div style={{ padding: '16px', border: '1px solid var(--border-strong)', background: 'var(--bg-elev-3)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label key={t.id} className="track-option" aria-disabled={!t.available} style={{ cursor: t.available ? 'pointer' : 'not-allowed', display: 'block', opacity: t.available ? 1 : 0.5 }}>
+                  <input
+                    type="radio" name="track" value={t.id} disabled={!t.available}
+                    defaultChecked={t.available && (selectedTrack === t.id || (!TRACKS.some(x => x.available && x.id === selectedTrack) && t.id === 'armed-security'))}
+                  />
+                  <div style={{ padding: '16px', height: '100%', border: '1px solid var(--border-strong)', background: 'var(--bg-elev-3)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                       <span style={{ fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 600, color: 'var(--brass)', letterSpacing: '0.1em' }}>{t.label}</span>
                       <MonoLabel size="xs">{t.price}</MonoLabel>

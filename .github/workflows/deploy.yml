@@ -55,6 +55,7 @@ jobs:
             STRIPE_WEBHOOK_SECRET=${{ secrets.STRIPE_WEBHOOK_SECRET }}
             STRIPE_PRICE_ARMED_SECURITY=${{ secrets.STRIPE_PRICE_ARMED_SECURITY }}
             STRIPE_PRICE_PI=${{ secrets.STRIPE_PRICE_PI }}
+            STRIPE_PRICE_UNARMED=${{ secrets.STRIPE_PRICE_UNARMED }}
             STRIPE_PRICE_EP=${{ secrets.STRIPE_PRICE_EP }}
             NEXTAUTH_URL=https://spartantraining.live
             RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}
@@ -98,7 +99,8 @@ jobs:
 # STRIPE_WEBHOOK_SECRET
 # STRIPE_PRICE_ARMED_SECURITY
 # STRIPE_PRICE_PI
-# STRIPE_PRICE_EP
+# STRIPE_PRICE_UNARMED            — Unarmed Security price (needed before BRAVO can take payment)
+# STRIPE_PRICE_EP                 — unused while EP is "Coming Soon"
 # SCORM_CLOUD_APP_ID
 # SCORM_CLOUD_SECRET_KEY
 # SCORM_CLOUD_WEBHOOK_SECRET

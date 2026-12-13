@@ -42,7 +42,7 @@ const TRACKS = [
   },
   {
     num: 'FOXTROT', id: 'executive-protection', title: 'Executive Protection',
-    hours: '24 hrs', hoursDetail: '24 hrs online', modules: 0, price: '$249', active: false,
+    hours: '24 hrs', hoursDetail: '24 hrs online', modules: 0, price: 'Coming Soon', active: false,
     desc: 'Executive protection specialist training covering advance work, protective intelligence, motorcade operations, and dignitary security.',
     rangeNote: '',
     topics: ['Advance Work & Reconnaissance', 'Threat & Risk Assessment', 'Protective Intelligence', 'Motorcade Operations', 'Crisis Response'],
